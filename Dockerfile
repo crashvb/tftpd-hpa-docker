@@ -1,9 +1,7 @@
 FROM crashvb/supervisord:202612221604@sha256:c34c3308e38aeea845695ff009b75200fa7d03b8adb0697c09f08971f34ae560 AS builder
-# hadolint ignore=DL3003
 RUN docker-apt build-essential git && \
-	git clone --depth 1 --branch master https://github.com/ossobv/syslog2stdout && \
-	cd syslog2stdout && \
-	make
+	git clone --depth 1 --branch v1.2 https://github.com/ossobv/syslog2stdout && \
+	make -C syslog2stdout syslog2stdout
 
 FROM crashvb/supervisord:202612221604@sha256:c34c3308e38aeea845695ff009b75200fa7d03b8adb0697c09f08971f34ae560
 ARG org_opencontainers_image_created=undefined
