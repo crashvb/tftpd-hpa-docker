@@ -2,12 +2,14 @@
 
 set -e -o pipefail
 
+: "${EP_RUN:?}" "${TFTP_DIRECTORY:?}" "${TFTP_GNAME:?}" "${TFTP_UNAME:?}"
+
 # Configure: tftp-hpa
 if [[ ! -e "${EP_RUN}" ]] ; then
-	log "Configuring $(basename "${0}") for first run ..."
+	logger_info "Configuring $(basename "${0}") for first run ..."
 
 	# Volume initialization
-	log "Initializing data volume ..."
+	logger_info "Initializing data volume ..."
 	find "${TFTP_DIRECTORY}" \( \! -user "${TFTP_UNAME}" -o \! -group "${TFTP_GNAME}" \) -exec chown "${TFTP_UNAME}:${TFTP_GNAME}" {} \;
 fi
 
